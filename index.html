@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Sushmy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!--
+    VIDEO SETUP (choose one)
+
+    1) YOUTUBE:
+       - Get the embed URL like: https://www.youtube.com/embed/VIDEO_ID
+       - Go to the <iframe> in the VIDEO SECTION and replace the src with your URL.
+
+    2) LOCAL VIDEO FILE:
+       - Put your video (e.g. suji-birthday.mp4) in the same folder as this file.
+       - In the VIDEO SECTION:
+         * Comment out/delete the <iframe>
+         * Uncomment the <video> block
+         * Change suji-birthday.mp4 to your filename.
+  -->
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #fbd3e9, #bb377d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: #1d1117;
+    }
+
+    /* Smooth page fade-in */
+    body.loaded {
+      animation: bodyFadeIn 1.3s ease forwards;
+      opacity: 0;
+    }
+    @keyframes bodyFadeIn {
+      to { opacity: 1; }
+    }
+
+    .fade-in {
+      animation: fadeIn 1.4s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Intro overlay (surprise) - Enhanced */
+    .intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #1a0d1a, #2d0f2d, #1a0d1a);
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fdf2f8;
+      z-index: 5;
+      text-align: center;
+      overflow: hidden;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    .intro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(255, 154, 158, 0.15), transparent 55%),
+        radial-gradient(circle at 70% 60%, rgba(250, 208, 196, 0.12), transparent 55%);
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.6; }
+      50%      { opacity: 1; }
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1.2s ease-out;
+      padding: 0 1.5rem;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro h1 {
+      font-size: 3rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.4rem;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ff9a9e);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: shimmer 3s ease infinite;
+      text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(255, 154, 158, 0.3);
+      font-weight: 700;
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    .intro p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 2.2rem;
+      line-height: 1.7;
+      animation: fadeInDelay 1.5s ease-out;
+      max-width: 540px;
+      margin-inline: auto;
+    }
+    @keyframes fadeInDelay {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 0.9; transform: translateY(0); }
+    }
+
+    .intro button {
+      padding: 1.1rem 2.6rem;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 154, 158, 0.6);
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #32121c;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 8px 32px rgba(255, 154, 158, 0.4),
+        0 0 0 0 rgba(255, 154, 158, 0.7);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: buttonPulse 2s ease-in-out infinite;
+      font-size: 0.95rem;
+    }
+
+    .intro button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+    .intro button:hover::before {
+      transform: translateX(100%);
+    }
+
+    @keyframes buttonPulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 32px rgba(255, 154, 158, 0.4),
+          0 0 0 0 rgba(255, 154, 158, 0.7);
+      }
+      50% {
+        box-shadow:
+          0 8px 32px rgba(255, 154, 158, 0.6),
+          0 0 0 8px rgba(255, 154, 158, 0);
+      }
+    }
+
+    .intro button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow:
+        0 12px 40px rgba(255, 154, 158, 0.5),
+        0 0 0 4px rgba(255, 154, 158, 0.3);
+    }
+    .intro button:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    .intro.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.6s ease;
+    }
+
+    /* Sparkles / confetti for intro */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleFloat 6s linear infinite;
+    }
+    @keyframes sparkleFloat {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #ff9a9e;
+      pointer-events: none;
+      animation: confettiFall 8s linear infinite;
+    }
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main card */
+    .card {
+      position: relative;
+      width: 96%;
+      max-width: 960px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: 32px 26px 30px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+      margin: 24px 0;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .card-header {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .name {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+      margin-left: 0;
+      margin-right: 0;
+      white-space: nowrap;
+    }
+
+    .name-text {
+      background: linear-gradient(120deg, #ff4e88, #ff9a9e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .name-emoji {
+      filter: sepia(1) saturate(5) hue-rotate(310deg);
+      display: inline-block;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #6b4458;
+      margin-bottom: 1.2rem;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+      border-radius: 999px;
+      margin: 0.8rem auto 1.6rem;
+    }
+
+    /* Typewriter text */
+    .typewriter {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      max-width: 620px;
+      margin: 0 auto 1.9rem;
+      color: #3d2330;
+      min-height: 7.5em;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 1px;
+      height: 1.1em;
+      background: #ff4e88;
+      margin-left: 2px;
+      animation: blink 0.9s step-start infinite;
+      vertical-align: bottom;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Sections that appear later */
+    .section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title,
+    .section-titled {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5b3141;
+      margin-bottom: 0.8rem;
+      padding-top: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    #feel-section .section-title {
+      padding-top: 0.2rem;
+    }
+
+    .lines {
+      font-size: 0.98rem;
+      color: #4c2938;
+      max-width: 620px;
+      margin: 0.4rem auto 1.2rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .signature {
+      margin-top: 0.6rem;
+      margin-bottom: 0;
+      font-weight: 600;
+      color: #5b3141;
+      text-align: center;
+    }
+
+    /* 3 small cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 800px;
+      margin: 1.6rem auto 0;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 154, 158, 0.18);
+    }
+
+    .mini-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ff4e88;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    .mini-card-text {
+      font-size: 0.9rem;
+      color: #4c2938;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Video container */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 1.9rem auto 0.6rem;
+      padding-bottom: 56.25%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      background: #000;
+    }
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: #7a5567;
+      max-width: 620px;
+      margin: 0.8rem auto 0;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Floating hearts background (behind main card) */
+    .floating-hearts {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .heart {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 132, 171, 0.9);
+      transform: rotate(45deg);
+      animation: floatUp 10s linear infinite;
+      opacity: 0.18;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before { top: -6px; left: 0; }
+    .heart::after  { left: -6px; top: 0; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(20px) rotate(45deg) scale(0.7);
+        opacity: 0;
+      }
+      15% { opacity: 0.4; }
+      70% { opacity: 0.4; }
+      100% {
+        transform: translateY(-260px) rotate(45deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 24px 16px 22px;
+      }
+      .name {
+        font-size: 2.2rem;
+      }
+      .subtitle {
+        font-size: 1rem;
+      }
+      .typewriter {
+        font-size: 0.98rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .intro h1 {
+        font-size: 2.1rem;
+        letter-spacing: 0.08em;
+      }
+      .intro p {
+        font-size: 1rem;
+      }
+      .intro button {
+        padding: 0.95rem 2rem;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Surprise intro - Enhanced -->
+  <div class="intro" id="introScreen">
+    <div class="intro-content">
+      <h1>For Sushmy✨</h1>
+      <p>
+        There is a little birthday surprise for you here,
+        made with a lot of friendship, care, and appreciation.
+        When you're ready, open it and take your time.
+      </p>
+      <button id="revealBtn">Click… something magical awaits</button>
+    </div>
+  </div>
+
+  <main class="card fade-in">
+    <div class="floating-hearts" id="hearts-container"></div>
+
+    <div class="card-inner">
+      <div class="card-header">
+        <h2 class="name"><span class="name-text">Happy Birthday, Sushmy!</span><span class="name-emoji">🎉</span></h2>
+        <p class="subtitle">
+          Today is about celebrating you and the amazing friend you are.
+        </p>
+      </div>
+      <div class="divider"></div>
+
+      <!-- Typewriter message -->
+      <div class="typewriter" id="typewriter">
+        <span id="typed-text"></span><span class="cursor"></span>
+      </div>
+
+      <!-- Section: Appreciation -->
+      <section class="section" id="feel-section">
+        <p class="section-title">What you mean as a friend</p>
+        <p class="lines">
+          You’re one of those rare people who can make a room feel lighter just by walking into it.
+          Your kindness, your laugh, and the way you listen all make a bigger difference than you realise.
+        </p>
+        <p class="lines">
+          On days that feel heavy, having a friend like you makes everything feel a little more possible.
+          You’re steady, thoughtful, and you always somehow know how to make things better.
+        </p>
+      </section>
+
+      <!-- Section: Three little cards -->
+      <section class="section" id="cards-section">
+        <div class="grid">
+          <div class="mini-card">
+            <div class="mini-card-title">Your kindness</div>
+            <p class="mini-card-text">
+              You notice the small things and care in quiet ways that really stay in people’s hearts.
+            </p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Your energy</div>
+            <p class="mini-card-text">
+              Even simple moments feel more fun and alive when you’re there.
+            </p>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Your support</div>
+            <p class="mini-card-text">
+              Thank you for being there in the good days and the difficult ones too.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video section appears last -->
+      <section class="section" id="video-section">
+        <p class="section-titled">A small birthday video for you</p>
+        <div class="video-wrapper">
+          <!-- YOUTUBE (default active) -->
+          <iframe
+            src="Sushmy.mp4"
+            title="Birthday video for Sushmy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+
+          <!--
+          LOCAL VIDEO (uncomment to use):
+
+          <video controls>
+            <source src="suji-birthday.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          -->
+        </div>
+        <p class="small-note">
+          When you’re ready, press play. This is just a simple way of saying:
+          I’m really glad we’re friends, and I hope this year brings you so many reasons to smile. 🎂
+        </p>
+      </section>
+
+      <!-- Closing line -->
+      <section class="section" id="closing-section">
+        <p class="lines signature">
+          Happy birthday, Sushmy. Thank you for being you. 💫
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("loaded");
+    });
+
+    // Surprise intro with enhanced effects
+    const intro = document.querySelector(".intro");
+    const revealBtn = document.getElementById("revealBtn");
+
+    // Sparkles
+    function createSparkle() {
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.left = Math.random() * 100 + "%";
+      sparkle.style.animationDelay = Math.random() * 2 + "s";
+      sparkle.style.animationDuration = 4 + Math.random() * 4 + "s";
+      const size = 2 + Math.random() * 4;
+      sparkle.style.width = size + "px";
+      sparkle.style.height = size + "px";
+      intro.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 8000);
+    }
+
+    // Confetti
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "%";
+      confetti.style.animationDelay = Math.random() * 2 + "s";
+      confetti.style.animationDuration = 6 + Math.random() * 4 + "s";
+      const colors = ["#ff9a9e", "#fad0c4", "#ffb3ba", "#ffdfba", "#ffffba"];
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      intro.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 10000);
+    }
+
+    setInterval(createSparkle, 350);
+    setInterval(createConfetti, 550);
+    for (let i = 0; i < 18; i++) setTimeout(createSparkle, i * 200);
+    for (let i = 0; i < 14; i++) setTimeout(createConfetti, i * 300);
+
+    revealBtn.addEventListener("click", () => {
+      // Burst effect on click
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          createSparkle();
+          createConfetti();
+        }, i * 50);
+      }
+      setTimeout(() => {
+        intro.classList.add("hidden");
+        startStory();
+      }, 850);
+    });
+
+    // Floating hearts behind main card
+    const heartsContainer = document.getElementById("hearts-container");
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      const size = Math.random() * 8 + 8;
+      heart.style.width = size + "px";
+      heart.style.height = size + "px";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.animationDuration = 8 + Math.random() * 5 + "s";
+      heart.style.animationDelay = Math.random() * 3 + "s";
+      heart.style.opacity = 0.15 + Math.random() * 0.3;
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 14000);
+    }
+    setInterval(createHeart, 700);
+    for (let i = 0; i < 14; i++) createHeart();
+
+    // Typewriter effect
+    const text =
+      "Hey Kulla Kutty,\n\n" +
+      "I wanted to make something small but special for your birthday—\n" +
+      "a little page that feels like the way your friendship feels to me.\n\n" +
+      "You have this quiet way of making people feel comfortable, included, and understood.\n" +
+      "Even on ordinary days, you turn moments into memories just by being yourself.\n\n" +
+      "I'm really glad I get to call you my friend.";
+
+    const typedTextEl = document.getElementById("typed-text");
+    const feelSection = document.getElementById("feel-section");
+    const cardsSection = document.getElementById("cards-section");
+    const videoSection = document.getElementById("video-section");
+    const closingSection = document.getElementById("closing-section");
+
+    let index = 0;
+    let started = false;
+
+    function type() {
+      if (index < text.length) {
+        const char = text.charAt(index);
+        typedTextEl.textContent += char;
+        index++;
+        // Faster typing: lower base delay and smaller pause on punctuation
+        let delay = 18 + Math.random() * 22; // was 40 + random * 50
+        if (".,!?:".includes(char)) delay += 90; // was +220
+        setTimeout(type, delay);
+      } else {
+        // Reveal sections gradually
+        setTimeout(() => feelSection.classList.add("visible"), 700);
+        setTimeout(() => cardsSection.classList.add("visible"), 1500);
+        setTimeout(() => videoSection.classList.add("visible"), 2600);
+        setTimeout(() => closingSection.classList.add("visible"), 3400);
+      }
+    }
+
+    function startStory() {
+      if (started) return;
+      started = true;
+      setTimeout(type, 900);
+    }
+  </script>
+</body>
+</html>
